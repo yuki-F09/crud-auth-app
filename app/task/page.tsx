@@ -1,39 +1,7 @@
 import PageTitle from '@/components/PageTitle';
 
-/** タスクの型定義 */
-type Task = {
-  id: string;
-  title: string;
-  description: string;
-  status: string;
-  deadline: string;
-};
+import Tasks from '@/features/task/list/Tasks';
 
-/** ダミーデータ */
-const DUMMY_TASKS: Task[] = [
-  {
-    id: '1',
-    title: 'タスク1タスク1',
-    description: 'タスク1の詳細',
-    status: '未着手',
-    deadline: '2021-01-01',
-  },
-  {
-    id: '2',
-    title: 'タスク2タスク2タスク2タスク2タスク2タスク2タスク2タスク2タスク2タスク2タスク2',
-    description: 'タスク2の詳細タスク2の詳細タスク2の詳細タスク2の詳細',
-    status: '未着手',
-    deadline: '2021-01-02',
-  },
-  {
-    id: '3',
-    title: 'タスク3タスク3タスク3タスク3タスク3',
-    description:
-      'タスク3の詳細タスク3の詳細タスク3の詳細タスク3の詳細タスク3の詳細タスク3の詳細タスク3の詳細タスク3の詳細タスク3の詳細タスク3の詳細タスク3の詳細タスク3の詳細',
-    status: '未着手',
-    deadline: '2021-01-03',
-  },
-];
 
 // タスク一覧画面
 export default function TasksPage() {
@@ -47,22 +15,9 @@ export default function TasksPage() {
           <p className="w-1/10">ステータス</p>
           <p className="w-1/10">期限</p>
         </div>
-        {DUMMY_TASKS.map((task) => (
-          <div key={task.id} className="flex flex-row gap-3 hover:cursor-pointer border-b border-blue-800">
-            <div className="w-1/10 group">
-              <p className="truncate group-hover:whitespace-normal group-hover:opacity-80">{task.title}</p>
-            </div>
-            <div className="w-2/3 group">
-              <p className="truncate group-hover:whitespace-normal group-hover:opacity-80">{task.description}</p>
-            </div>
-            <div className="w-1/10 group">
-              <p className="truncate group-hover:whitespace-normal">{task.status}</p>
-            </div>
-            <div className="w-1/10 group">
-              <p className="truncate group-hover:whitespace-normal">{task.deadline}</p>
-            </div>
-          </div>
-        ))}
+
+        <Tasks/>
+
       </div>
     </>
   );
