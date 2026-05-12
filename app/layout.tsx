@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Header from '@/components/Header';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +27,7 @@ export default function RootLayout({
     <html lang="ja">
 	    {/* 下記のように変更する */}
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-amber-300`}>
-        <header className="mb-5 bg-blue-400 py-3 px-10 font-bold">TASK APP</header>
+        <Header/>
         <main className="px-4 h-screen w-screen">{children}</main>
       </body>
     </html>
